@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>표지</title>
+<link rel="stylesheet" href="../kit/theme-mysc-navy.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../kit/proposal.css">
+<style>
+  /* 표지의 그림은 사진 자리(cover-art)에 넣는다. 비워 두면 테마의 표지 색이 깔린다. */
+</style>
+</head>
+<body>
+<div class="pp-cover">
+  <div class="pp-cover-art pp-photo" data-slot="cover-art" data-clip-ok></div>
+  <div class="pp-cover-shade"></div>
+  <svg class="pp-ambient" data-settle="8" viewBox="0 0 1123 794" aria-hidden="true">
+    <path class="arc" d="M -20 700 C 250 250, 870 250, 1143 700" fill="none" stroke="#FFFFFF" stroke-width="1.4" opacity=".9"/>
+    <path class="orbit" d="M 600 60 C 820 20, 1010 60, 1130 150" fill="none" stroke="var(--pp-signal)" stroke-width="2" opacity=".8"/>
+    <circle class="dot" cx="1010" cy="92" r="6" fill="var(--pp-signal)"/>
+    <circle class="dot d2" cx="760" cy="52" r="4" fill="#FFFFFF"/>
+    <g fill="#FFFFFF"><circle class="tw" cx="520" cy="90" r="1.8"/><circle class="tw d2" cx="660" cy="170" r="1.4"/><circle class="tw d3" cx="880" cy="210" r="1.8"/><circle class="tw" cx="1040" cy="260" r="1.4"/><circle class="tw d2" cx="430" cy="210" r="1.2"/><circle class="tw d3" cx="960" cy="120" r="1.2"/></g>
+  </svg>
+  <div class="pp-cover-t">
+    <div class="pp-cover-k">2027 가람시 청년창업재단 위탁 운영</div>
+    <h1><span>2027년</span> 가람 청년창업 캠프<br>운영 용역 제안서</h1>
+  </div>
+  <p class="pp-cover-s">공간에서 만나고, 육성으로 검증하고, 투자로 잇습니다.</p>
+  <div class="pp-cover-org">주식회사 한빛임팩트랩</div>
+  <div class="pp-logo pp-photo" data-slot="logo"></div>
+</div>
+
+<script src="../kit/kit.js"></script>
+<script src="../kit/kit-deck.js"></script>
+<script src="../kit/proposal.js"></script>
+<script>
+/* 바꿀 곳: 위 HTML 의 사업 이름·한 줄 소개·기관 이름. 표지 그림은 사진 자리 cover-art, 로고는 logo.
+   움직이는 층(svg.pp-ambient)은 data-settle 초 뒤에 잦아듭니다. 0 으로 두면 처음부터 멈춰 있습니다. */
+PH.deck({ dock: true, progress: false });
+</script>
+</body>
+</html>

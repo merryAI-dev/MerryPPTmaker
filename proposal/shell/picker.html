@@ -1,0 +1,34 @@
+<!-- 작업대의 장 미리보기에만 넣는 코드: 사진 자리 고르기·끌어다 놓기, 글자를 두 번 눌러 고치기 -->
+<script>(function(){function slotOf(e){return e.target.closest&&e.target.closest(".pp-photo[data-slot]");}
+document.addEventListener("click",function(e){var s=slotOf(e);if(!s){return;}e.preventDefault();e.stopPropagation();parent.postMessage({merryPick:s.getAttribute("data-slot")},"*");},true);
+document.addEventListener("dragover",function(e){if(slotOf(e)){e.preventDefault();}},true);
+document.addEventListener("drop",function(e){var s=slotOf(e);e.preventDefault();if(!s||!e.dataTransfer.files.length){return;}parent.postMessage({merryDrop:s.getAttribute("data-slot"),file:e.dataTransfer.files[0]},"*");},true);
+var st=document.createElement("style");st.textContent=".pp-photo[data-slot]{cursor:pointer;outline:2px dashed transparent;outline-offset:-2px}.pp-photo[data-slot]:hover{outline-color:#2F6BFF}[data-merry-edit]{outline:2px solid #2F6BFF;outline-offset:2px;border-radius:2px;background:rgba(47,107,255,.08);cursor:text;-webkit-user-select:text;user-select:text}";document.head.appendChild(st);
+/* 글자를 두 번 누르면 그 자리에서 고친다. 고친 글은 작업대가 이 장의 원본 HTML 에 적는다. */
+function nm(s){return String(s).replace(/\s+/g," ").replace(/^ | $/g,"");}
+function texts(){var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,null),out=[],n,p;while((n=w.nextNode())){p=n.parentNode;if(!/\S/.test(n.nodeValue)||!p||/^(SCRIPT|STYLE|NOSCRIPT)$/.test(p.nodeName)||(p.closest&&p.closest(".ph-dock,.ph-picker,.ph-editbar,.ph-hint,.ph-tip"))){continue;}out.push(n);}return out;}
+/* 누른 자리의 글자 조각: 키트가 글자 선택을 막아 두어서(user-select:none) 커서 위치로는 찾지 못한다. 글자의 자리로 맞춘다. */
+function hit(el,x,y){var kids=[],c,i,j,rg,rs;if(!el||el.nodeType!==1||(el.closest&&el.closest(".ph-dock,.ph-picker,.ph-editbar,svg,video,button"))){return null;}
+  for(c=el.firstChild;c;c=c.nextSibling){if(c.nodeType===3&&/\S/.test(c.nodeValue)){kids.push(c);}}
+  for(i=0;i<kids.length;i++){rg=document.createRange();rg.selectNodeContents(kids[i]);rs=rg.getClientRects();for(j=0;j<rs.length;j++){if(x>=rs[j].left-3&&x<=rs[j].right+3&&y>=rs[j].top-3&&y<=rs[j].bottom+3){return kids[i];}}}
+  return kids.length===1?kids[0]:null;}
+var editing=null;
+document.addEventListener("dblclick",function(e){
+  if(editing||slotOf(e)){return;}
+  var node=hit(e.target,e.clientX,e.clientY);
+  if(!node){return;}
+  e.preventDefault();e.stopPropagation();
+  var old=nm(node.nodeValue),all=texts().filter(function(t){return nm(t.nodeValue)===old;}),k=all.indexOf(node),box=document.createElement("span");
+  box.setAttribute("data-merry-edit","");node.parentNode.insertBefore(box,node);box.appendChild(node);
+  try{box.contentEditable="plaintext-only";}catch(x){box.contentEditable="true";}
+  editing=box;box.focus();var sel=getSelection(),rg=document.createRange();rg.selectNodeContents(box);sel.removeAllRanges();sel.addRange(rg);
+  function done(save){if(!editing){return;}editing=null;var text=nm(box.textContent);box.removeEventListener("blur",onBlur);box.contentEditable="false";
+    if(save&&text!==old){parent.postMessage({merryEdit:{old:old,text:text,k:k,n:all.length}},"*");}else{box.textContent=old;}
+    var t=document.createTextNode(box.textContent);box.parentNode.replaceChild(t,box);}
+  function onBlur(){done(true);}
+  box.addEventListener("blur",onBlur);
+  box.addEventListener("keydown",function(ev){ev.stopPropagation();if(ev.key==="Enter"){ev.preventDefault();done(true);}else if(ev.key==="Escape"){ev.preventDefault();done(false);}},true);
+  box.addEventListener("click",function(ev){ev.stopPropagation();},true);
+},true);
+document.addEventListener("click",function(e){if(editing&&!e.target.closest("[data-merry-edit]")){e.stopPropagation();e.preventDefault();}},true);
+})();</script>

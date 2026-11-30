@@ -21,7 +21,7 @@ jobs:
 
       - name: 문법 검사
         run: |
-          for f in components/*.mjs scripts/*.mjs tests/*.mjs; do
+          for f in components/*.mjs scripts/*.mjs tests/*.mjs proposal/*.mjs proposal/lib/*.mjs proposal/kit/*.js; do
             node --check "$f"
           done
 
@@ -33,3 +33,10 @@ jobs:
 
       - name: 개인정보 보호 테스트
         run: node tests/privacy.mjs
+
+      # 제안서 키트: 실제로 빌드하고 묶은 파일을 브라우저로 열어 눌러 본다.
+      # 러너에 Chrome 이 있다(ubuntu-latest). 없으면 그리는 시험은 "재지 못함"으로 남는다.
+      - name: 제안서 키트 시험
+        env:
+          MERRY_CHROME_ARGS: --no-sandbox
+        run: node tests/proposal.mjs

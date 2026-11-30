@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>핵심 성과</title>
+<link rel="stylesheet" href="../kit/theme-mysc-navy.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../kit/proposal.css">
+<style>
+  .rowl { flex: 0 0 96px; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 14px; font-weight: 800; color: var(--ph-accent-deep); }
+  .kr { display: flex; }
+  .kr .pp-kpis { flex: 1 1 auto; }
+  .pp-kpi { padding: 16px 12px 14px; }
+</style>
+</head>
+<body>
+<div class="pp-page">
+  <div class="pp-hdr"><div class="pp-chapter">I. 일반현황</div><div class="pp-section">1. 제안사 일반현황</div><div class="pp-hdr-r"><span class="pp-no">5</span></div></div>
+  <div class="pp-main">
+    <div class="pp-claim"><span class="pp-tag">1-2. 핵심 성과</span><h1>연간 <em>180개사 육성</em>, 누적 120건 직접투자로 검증한 실행력</h1></div>
+    <p class="pp-lead">육성과 투자를 같은 팀이 맡아, 프로그램에서 확인한 성장 가능성을 투자 검토로 바로 잇습니다. 아래 수치는 모두 <mark>2026년 11월 말 기준</mark>이며 출처는 발표자 메모에 적었습니다.</p>
+    <div class="pp-body">
+      <div class="pp-panel-h">핵심 성과 요약</div>
+      <div class="kr"><div class="rowl">육성</div><div class="pp-kpis" id="k1"></div></div>
+      <div class="kr"><div class="rowl">투자</div><div class="pp-kpis" id="k2"></div></div>
+      <div class="kr"><div class="rowl">후속 지원</div><div class="pp-kpis" id="k3"></div></div>
+      <div class="pp-band"><b>육성에서 확인한 기업을 투자와 후속 지원으로 잇습니다</b><span class="pp-pill">육성</span><span class="pp-pill">투자</span><span class="pp-pill">후속</span></div>
+    </div>
+  </div>
+  <div class="pp-foot"><span>※ 2026년 11월 말 기준</span><span>가상의 예시입니다 · 한빛임팩트랩</span></div>
+</div>
+
+<script src="../kit/kit.js"></script>
+<script src="../kit/kit-deck.js"></script>
+<script src="../kit/proposal.js"></script>
+<script>
+/* 바꿀 곳: ROWS (줄마다 타일 셋: 이름, 숫자, 단위, 설명, 강조 여부). 숫자는 장이 나타날 때 세어 올라갑니다.
+   숫자마다 단위·기준 시점·출처를 붙이세요. 한 장에서 강조하는 숫자는 하나가 좋습니다. */
+var ROWS = { k1: [["연간 육성 기업", 180, "개사", "최근 3년 평균"], ["육성 전담 인력", 28, "명", "BM·투자·오픈이노베이션"], ["프로그램 만족도", 4.6, "점", "5점 만점, 2026년 128개사 응답", true]],
+             k2: [["직접투자", 120, "건", "누적"], ["운용자산", 410, "억 원", "펀드 6개"], ["후속 투자 유치", 62, "%", "투자 기업 가운데"]],
+             k3: [["정부 R&D 연계", 38, "개사", "2023~2026"], ["대기업 협업", 24, "건", "실증·공급 계약"], ["해외 진출", 11, "개사", "일본·동남아"]] };
+Object.keys(ROWS).forEach(function (id) {
+  ROWS[id].forEach(function (k) {
+    var t = PH.make("div", "pp-kpi" + (k[4] ? " pp-hot" : ""), null, PH.$("#" + id)), v;
+    PH.make("div", "pp-kpi-l", k[0], t);
+    v = PH.make("div", "pp-kpi-v", null, t);
+    PH.make("span", "", "", v).setAttribute("data-count", k[1]); if (k[1] % 1) { v.firstChild.setAttribute("data-digits", "1"); }
+    PH.make("small", "", k[2], v);
+    PH.make("div", "pp-kpi-s", k[3], t);
+  });
+});
+PH.deck({ progress: false });
+</script>
+</body>
+</html>

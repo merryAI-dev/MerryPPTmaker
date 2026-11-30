@@ -1,0 +1,85 @@
+<!--ih:tail--><script>
+/* 페이지와 덱 틀(뷰어)을 잇는 코드. ppt-html 의 harness-tail-wv / harness-tail-web (MIT) 을 합쳐 옮겼다.
+   키·휠을 누구에게 보낼지는 WebView2 쪽 규칙을 따르고, 웹 쪽에 빠져 있던 pptshow/ppthide 이벤트와
+   영상 멈춤·이어 틀기를 넣었다. 보관한 값은 덱 틀이 맡는다(그래야 내보낼 수 있다). */
+(function () {
+  var framed = !!(window.parent && window.parent !== window);
+  function send(c, a) { try { if (framed) { window.parent.postMessage({ ppthtml: 1, cmd: c, arg: a }, "*"); } } catch (e) { } }
+  function editable(el) {
+    if (!el || !el.tagName) { return false; }
+    var t = el.tagName.toLowerCase();
+    if (t === "textarea" || t === "select") { return true; }
+    if (t === "input") { var y = (el.getAttribute("type") || "text").toLowerCase(); return !(y === "button" || y === "checkbox" || y === "radio" || y === "range" || y === "submit" || y === "reset" || y === "image" || y === "file"); }
+    return el.isContentEditable === true;
+  }
+  function pageScrolls() { var e = document.scrollingElement || document.documentElement; return e.scrollHeight > e.clientHeight + 2 || e.scrollWidth > e.clientWidth + 2; }
+  function inScroller(el) {
+    while (el && el.nodeType === 1 && el !== document.body && el !== document.documentElement) {
+      var cs = window.getComputedStyle(el);
+      if (/(auto|scroll)/.test(cs.overflowY + cs.overflowX) && (el.scrollHeight > el.clientHeight + 2 || el.scrollWidth > el.clientWidth + 2)) { return true; }
+      el = el.parentNode;
+    }
+    return false;
+  }
+  window.__ihSend = function (c) { send(c); };
+  window.pptHtml.host = framed ? "web" : "preview";
+  window.pptHtml.engine = "modern";
+  window.pptHtml.deck = window.__ihDeck || null;
+  window.pptHtml.saveState = function (x) { try { window.__ihState = x ? encodeURIComponent(x) : ""; send("save", window.__ihState); } catch (e) { } };
+
+  function tellErr() { send("err", (window.__ihErr || []).join(" | ").slice(0, 600)); }
+  window.addEventListener("error", function () { setTimeout(tellErr, 0); }, true);
+  window.addEventListener("unhandledrejection", function (e) {
+    try { var r = e.reason; window.__ihErr.push("promise: " + String(r && r.message ? r.message : r)); document.documentElement.setAttribute("data-ih-err", window.__ihErr.join(" | ")); } catch (x) { }
+    tellErr();
+  });
+
+  /* 키: ← → Esc 는 늘 덱으로. 쪽 넘김 키는 페이지가 스크롤되지 않을 때만 덱으로. 입력 칸 안에서는 가로채지 않는다. */
+  document.addEventListener("keydown", function (e) {
+    if (window.pptHtml.keepKeys || e.defaultPrevented || e.ctrlKey || e.altKey || e.metaKey) { return; }
+    if (editable(e.target)) { if (e.keyCode === 27) { try { e.target.blur(); } catch (x) { } } return; }
+    var k = e.keyCode, t = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : "";
+    if ((k === 32 || k === 13) && (t === "button" || t === "a" || t === "summary" || t === "video" || t === "audio")) { return; }
+    var always = (k === 27 || k === 37 || k === 39), paging = (k === 33 || k === 34 || k === 38 || k === 40 || k === 32 || k === 13 || k === 36 || k === 35);
+    var deckKey = (k === 70 || k === 71 || k === 78 || k === 84);          /* F 전체 화면, G 목록, N 메모, T 시계 */
+    if (always || deckKey || (paging && !pageScrolls() && !inScroller(e.target))) { send("key" + k); e.preventDefault(); }
+  }, false);
+  var lastWheel = 0;
+  window.addEventListener("wheel", function (e) {
+    if (e.ctrlKey) { e.preventDefault(); return; }
+    if (window.pptHtml.keepKeys || e.defaultPrevented || pageScrolls() || inScroller(e.target)) { return; }
+    var now = Date.now();
+    if (now - lastWheel < 350 || Math.abs(e.deltaY) < 8) { return; }
+    lastWheel = now; send(e.deltaY > 0 ? "next" : "prev");
+  }, { passive: false });
+
+  var shownOnce = false;
+  function fire(n) { try { window.dispatchEvent(new Event(n)); } catch (e) { } }
+  function onShow() {
+    var m, i, h;
+    if (!shownOnce) { shownOnce = true; h = document.getElementById("ihHold"); if (h && h.parentNode) { h.parentNode.removeChild(h); } }
+    try { m = document.querySelectorAll("video,audio"); for (i = 0; i < m.length; i++) { if (m[i].__ihResume) { m[i].__ihResume = false; m[i].play(); } } } catch (e) { }
+    try { if (typeof window.pptHtmlOnShow === "function") { window.pptHtmlOnShow(); } } catch (e) { }
+    fire("pptshow");
+  }
+  function onHide() {
+    var m, i;
+    try { m = document.querySelectorAll("video,audio"); for (i = 0; i < m.length; i++) { if (!m[i].paused) { m[i].__ihResume = true; m[i].pause(); } } } catch (e) { }
+    try { if (typeof window.pptHtmlOnHide === "function") { window.pptHtmlOnHide(); } } catch (e) { }
+    fire("ppthide");
+  }
+  window.addEventListener("message", function (e) {
+    var d = e.data;
+    if (!d || d.ppthtml !== 1) { return; }
+    if (d.cmd === "show") { onShow(); } else if (d.cmd === "hide") { onHide(); }
+  }, false);
+
+  document.body.setAttribute("data-ih-ready", "1");
+  if ((window.__ihErr || []).length) { tellErr(); }
+  /* 넣어 둔 글꼴을 다 불러온 뒤에 준비됐다고 알린다 (화면에 없는 문서는 스스로 불러오지 않는다) */
+  var told = false;
+  function ready() { if (told) { return; } told = true; send("ready"); }
+  try { var fl = []; if (document.fonts && document.fonts.forEach) { document.fonts.forEach(function (x) { try { fl.push(x.load()); } catch (e) { } }); } Promise.all(fl).then(ready, ready); } catch (e) { }
+  setTimeout(ready, 900);
+})();
+</script><!--/ih:tail-->

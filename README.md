@@ -81,6 +81,26 @@ Stage 4에서만 갈라지고 그 앞 단계는 공유합니다.
 
 ---
 
+## 제안서 키트 (HTML 트랙)
+
+톤 컬러 하나만 정하면 용역 제안서 틀이 나옵니다. 장마다 웹 페이지 한 장을 쓰고, 클릭으로 넘기는 웹 발표(`deck.html` 한 파일)와 제출용 PDF로 묶습니다.
+
+```bash
+node proposal/new-deck.mjs --to ~/work/my-proposal --recipe proposal --tone mysc-navy --name "2027 OO 용역 제안서"
+node proposal/serve.mjs --job ~/work/my-proposal/job.json --images ~/사진폴더    # 톤과 사진을 브라우저에서 고릅니다
+node proposal/build.mjs --job ~/work/my-proposal/job.json                      # 장마다 그려서 확인하고 묶습니다
+```
+
+- **톤만 바꾸면 됩니다.** 실측 프리셋 둘(`mysc-navy`, `mysc-orange`)이나 색 하나(`--tone "#0B6E4F"`)에서 테마 전체를 만듭니다.
+- **넘침과 어긋난 숫자를 빌드가 잡습니다.** 캔버스를 넘친 장, 상자에서 잘린 글자, 쪽마다 다른 수치와 장 이름, 블라인드판에 남은 실명.
+- **다시 쓰는 값은 한 곳에.** 실적과 수치를 MD 창고에 두고 `{{fact:키}}`로 가리킵니다. 실적 표는 MYSCube 사업 목록에서 채웁니다.
+- **움직임은 네 가지 부품으로.** 움직이는 표지 층, 하나씩 켜기, 영상 카드, 장면 단추가 달린 시연 영상. PDF에는 마지막 모습이 찍힙니다.
+
+키트와 만드는 방식은 [PPHTML-BD](https://github.com/Krocean/PPHTML-BD)(MIT)에서 가져왔습니다. 가져온 파일은 `third_party/pphtml/`에 고치지 않은 채로 있고, 글꼴은 각자의 SIL OFL 1.1 라이선스를 따릅니다(`third_party/pphtml/THIRD-PARTY-NOTICES.md`).
+이 트랙의 PPTX는 장마다 그림 한 장입니다. PowerPoint에서 고칠 파일이 필요하면 Native 트랙을 씁니다. 자세한 것은 [`references/proposal-kit.md`](references/proposal-kit.md).
+
+---
+
 ## 리드 문단
 
 MYSC 본문 슬라이드에는 150–200자 리드 문단이 항상 들어갑니다. 이를 위해 문장 **2,700건** 코퍼스와 규칙 기반 채점기를 로컬에 두고 있습니다 — 외부 API 호출은 없습니다. 모델이 이 자료를 참고해 그 자리에서 문장을 씁니다.
@@ -94,6 +114,7 @@ MYSC 본문 슬라이드에는 150–200자 리드 문단이 항상 들어갑니
 실제 동작 기준은 이 파일이 아니라 아래 문서들입니다.
 
 - [`SKILL.md`](SKILL.md) — 스테이지별 규칙과 체크포인트
+- [`references/proposal-kit.md`](references/proposal-kit.md) — 제안서 키트(HTML 트랙)의 명령, 부품, 한계
 - [`references/brand-extraction.md`](references/brand-extraction.md) — 브랜드 추출 계약
 - [`references/composition-format.md`](references/composition-format.md) — 장표 형식과 콘텐츠 스키마
 - [`references/lead-writing.md`](references/lead-writing.md) — 리드 문단 작성 기준

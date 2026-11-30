@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>제안사 소개</title>
+<link rel="stylesheet" href="../kit/theme-mysc-navy.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../kit/proposal.css">
+<style>
+  .fin td, .fin th { padding: 5px 8px; }
+  .hist { margin: 0; padding: 0; list-style: none; }
+  .hist li { display: flex; padding: 4.5px 0; border-bottom: 1px solid var(--ph-line); font-size: 13px; }
+  .hist li:last-child { border-bottom: 0; }
+  .hist b { flex: 0 0 74px; font-variant-numeric: tabular-nums; }
+  .hist .hot { color: var(--pp-signal); font-weight: 700; }
+</style>
+</head>
+<body>
+<div class="pp-page">
+  <div class="pp-hdr"><div class="pp-chapter">I. 일반현황</div><div class="pp-section">1. 제안사 일반현황</div><div class="pp-hdr-r"><span class="pp-no">4</span></div></div>
+  <div class="pp-main">
+    <div class="pp-claim"><span class="pp-tag">1-1. 제안사 소개</span><h1>창업 육성과 임팩트 투자를 <em>한 조직에서</em> 수행하는 액셀러레이터</h1></div>
+    <p class="pp-lead">한빛임팩트랩은 2014년 설립 이후 공공기관·대기업·스타트업과 협력해 <mark>청년 창업가의 발굴부터 투자까지</mark> 이어 왔습니다. 2019년 전문 액셀러레이터로 등록한 뒤 초기 기업 육성과 직접투자를 함께 수행하고 있습니다.</p>
+    <div class="pp-body">
+      <div class="pp-cols pp-grow">
+        <div class="pp-col">
+          <div class="pp-panel"><div class="pp-panel-h">기관 개요</div>
+            <div class="pp-panel-b"><table class="pp-table pp-light"><tbody id="org"></tbody></table></div></div>
+          <table class="pp-table fin"><thead><tr><th>구분</th><th>2026년</th><th>2025년</th><th>2024년</th></tr></thead><tbody id="fin"></tbody></table>
+        </div>
+        <div class="pp-panel pp-tinted"><div class="pp-panel-h">주요 연혁</div>
+          <div class="pp-panel-b"><ul class="hist" id="hist"></ul></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="pp-foot"><span>※ 재무 수치는 감사보고서 기준입니다. 단위: 백만 원</span><span>가상의 예시입니다 · 한빛임팩트랩</span></div>
+</div>
+
+<script src="../kit/kit.js"></script>
+<script src="../kit/kit-deck.js"></script>
+<script src="../kit/proposal.js"></script>
+<script>
+/* 바꿀 곳: ORG(기관 개요), FIN(재무 3개년), HIST(연혁. 세 번째 값이 true 면 강조).
+   다시 쓰는 값은 창고에서 가져옵니다: {{fact:키}} 를 쓰면 빌드 때 채워지고 출처·기준일이 함께 관리됩니다. */
+var ORG = [["기관명", "주식회사 한빛임팩트랩"], ["설립", "2014년 3월"], ["대표", "제안사 대표"], ["인력", "42명 (육성 28, 투자 9, 경영지원 5)"], ["소재지", "가람시 중앙로 100"]];
+var FIN = [["자산총계", "8,420", "7,310", "6,150"], ["부채총계", "1,960", "1,720", "1,480"], ["자본총계", "6,460", "5,590", "4,670"], ["매출액", "7,880", "7,020", "5,940"], ["당기순이익", "910", "760", "620"]];
+var HIST = [["2026.09", "누적 투자 120건 달성", true], ["2026.03", "가람 지역혁신 펀드 2호(80억) 결성"], ["2025.06", "청년창업사관학교 운영기관 선정", true], ["2024.11", "임팩트 펀드 1호(50억) 결성"], ["2023.04", "가람 지점 개소"], ["2021.08", "공공 액셀러레이팅 누적 300개사"], ["2019.12", "전문 액셀러레이터 등록"], ["2014.03", "법인 설립"]];
+PP.rows(PH.$("#org"), ORG, { head: true });
+PP.rows(PH.$("#fin"), FIN, { head: true, cls: ["", "pp-r", "pp-r", "pp-r"] });
+HIST.forEach(function (h) { var li = PH.make("li", "", null, PH.$("#hist")); PH.make("b", "", h[0], li); PH.make("span", h[2] ? "hot" : "", h[1], li); });
+PH.deck({ progress: false });
+</script>
+</body>
+</html>

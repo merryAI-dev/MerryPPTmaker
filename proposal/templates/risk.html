@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>리스크관리</title>
+<link rel="stylesheet" href="../kit/theme-mysc-navy.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../kit/proposal.css">
+<style>
+  .risk { display: flex; flex-wrap: wrap; margin: -6px; }
+  .risk > .pp-panel { flex: 0 0 calc(50% - 12px); margin: 6px; }
+  .three { display: flex; }
+  .three > div { flex: 1 1 0%; min-width: 0; margin-left: 12px; } .three > div:first-child { margin-left: 0; }
+  .three .pp-pill { margin-bottom: 6px; font-size: 12.5px; }
+  .three li { font-size: 12.5px; }
+  .risk .pp-panel-h { text-align: left; }
+</style>
+</head>
+<body>
+<div class="pp-page">
+  <div class="pp-hdr"><div class="pp-chapter">III. 사업운영능력</div><div class="pp-section">3. 리스크관리</div><div class="pp-hdr-r"><span class="pp-no">17</span></div></div>
+  <div class="pp-main">
+    <div class="pp-claim"><span class="pp-tag">참여·일정·실증 리스크 관리</span><h1><em>조기 신호</em>를 정해 두고, 보이면 바로 계획을 조정합니다</h1></div>
+    <p class="pp-lead">기업의 참여 상황과 시장 검증 진척을 정기적으로 확인하고, 경보가 발생하면 대표자·실무진·발주기관과 원인을 공유해 지원계획을 조정합니다.</p>
+    <div class="pp-body">
+      <div class="risk" id="risk"></div>
+    </div>
+  </div>
+  <div class="pp-foot"><span></span><span>가상의 예시입니다 · 한빛임팩트랩</span></div>
+</div>
+
+<script src="../kit/kit.js"></script>
+<script src="../kit/kit-deck.js"></script>
+<script src="../kit/proposal.js"></script>
+<script>
+/* 바꿀 곳: RISKS (제목, 사전 관리[], 신호 예시[], 발생 대응[]). 넷이 가장 읽기 좋습니다. 줄이 길어지면 빌드가 넘침을 알려 줍니다. */
+var RISKS = [
+  ["① 참여 기업 이탈·참여 저조", ["착수 때 대표자와 실무 책임자 지정", "참여 저해 요인을 초기 진단에서 검토"], ["2회 연속 프로그램 불참", "핵심 일정 지연"], ["1주일 안에 원인 파악", "이탈 의사는 발주기관에 즉시 공유"]],
+  ["② 프로그램 일정 지연", ["과업별 담당자와 선행 조건 명시", "전문가·행사 일정을 사전 확보"], ["핵심 과업이 2주 이상 지연될 조짐"], ["병렬 가능한 과업은 순서 조정", "중대 지연은 사전 협의 후 확정"]],
+  ["③ 실증 지연과 목표 미달", ["기업과 진행 상황을 확인", "사업 일정에 미치는 영향 점검"], ["시험 환경·승인 등 선행 조건 미확보", "실증 일정 취소"], ["수행 주체와 후속 일정 협의", "협의 결과를 지원계획에 반영"]],
+  ["④ 사업화·시장 검증 부진", ["목표 고객과 현장 문제를 구체화", "지역 기업 수요 설명회를 빠르게 추진"], ["2회 연속 점검에서 고객 의견 없음", "사업 경로가 좁혀지지 않음"], ["전문가와 원인 검토 후 목표 고객 재정의", "수요처를 다시 매칭"]]];
+RISKS.forEach(function (r) {
+  var p = PH.make("div", "pp-panel", null, PH.$("#risk")), b, t;
+  PH.make("div", "pp-panel-h", r[0], p); b = PH.make("div", "pp-panel-b", null, p); t = PH.make("div", "three", null, b);
+  [["사전 관리", "pp-soft", r[1]], ["신호 예시", "pp-signal", r[2]], ["발생 대응", "pp-soft", r[3]]].forEach(function (c) {
+    var d = PH.make("div", "", null, t), ul; PH.make("span", "pp-pill " + c[1], c[0], d); ul = PH.make("ul", "pp-ul", null, d);
+    c[2].forEach(function (s) { PH.make("li", "", s, ul); });
+  });
+});
+PH.deck({ progress: false });
+</script>
+</body>
+</html>
