@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>화면 시연</title>
+<link rel="stylesheet" href="../kit/theme-mysc-navy.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../kit/proposal.css">
+<style>
+  .vwrap .pp-photo { height: 318px; }
+  .tl { display: flex; }
+  .tl div { flex: 1 1 0%; margin-left: 8px; padding: 8px 12px; border-top: 3px solid var(--pp-signal); background: var(--pp-tint); }
+  .tl div:first-child { margin-left: 0; } .tl b { display: block; font-size: 14.5px; } .tl span { font-size: 12.5px; }
+</style>
+</head>
+<body>
+<div class="pp-page">
+  <div class="pp-hdr"><div class="pp-chapter">II. 사업수행계획</div><div class="pp-section">2. 추진전략</div><div class="pp-hdr-r"><span class="pp-no">11</span></div></div>
+  <div class="pp-main">
+    <div class="pp-claim"><span class="pp-tag">예약 · 결제</span><h1>공간 예약은 <em>3단계로 줄이고</em>, 결제가 곧 확정입니다</h1></div>
+    <p class="pp-lead">신청서 전자결재와 가상계좌 없이 <mark>온라인 예약 → 결제 링크 → 카드 결제</mark>로 끝냅니다. 왼쪽은 화면 목업이며, 단추를 누르면 그 장면만 볼 수 있습니다.</p>
+    <div class="pp-body">
+      <div class="pp-cols">
+        <div class="pp-col pp-w60 vwrap">
+          <div class="pp-photo" data-slot="demo-video" data-zoom></div>
+          <div id="scenes"></div>
+        </div>
+        <div class="pp-col">
+          <div class="pp-panel"><div class="pp-panel-h">지금 5단계 → 제안 3단계</div><div class="pp-panel-b"><table class="pp-table pp-light"><thead><tr><th>지금</th><th>제안</th></tr></thead><tbody id="cmp"></tbody></table></div></div>
+          <div class="pp-panel"><div class="pp-panel-h">운영 방식</div><div class="pp-panel-b"><ul class="pp-ul"><li>결제 대행사 가맹은 발주기관 명의</li><li>입주 프로그램은 지금처럼 무료</li><li>예약 페이지 개발비는 예산에 반영</li></ul></div></div>
+        </div>
+      </div>
+      <div class="tl"><div><b>1월</b><span>인수 · 예약 자료 이관</span></div><div><b>2월</b><span>결제 대행 계약 · 시범</span></div><div><b>3월</b><span>예약 페이지 열기</span></div><div><b>4월~</b><span>전면 적용 · 월간 자동 집계</span></div></div>
+      <div class="pp-band pp-line"><b>결제 시간과 행정을 줄여 빈 시간을 예약으로 돌립니다</b></div>
+    </div>
+  </div>
+  <div class="pp-foot"><span>※ 화면은 제안 목업입니다. 일정은 발주기관 승인 후 확정합니다.</span><span>가상의 예시입니다 · 한빛임팩트랩</span></div>
+</div>
+
+<script src="../kit/kit.js"></script>
+<script src="../kit/kit-deck.js"></script>
+<script src="../kit/proposal.js"></script>
+<script>
+/* 바꿀 곳: CMP(지금 단계, 제안 단계), SCENES(장면 단추: 이름과 영상의 구간 [시작 초, 끝 초]).
+   영상은 사진 자리 demo-video 에 넣습니다(mp4). 장면마다 따로 자른 파일을 쓰려면 { label, src: "s1.mp4" } 로 적습니다.
+   영상이 없으면 자리만 보이고, 정지 그림과 PDF 에는 영상의 첫 화면(또는 넣어 둔 그림)이 찍힙니다. */
+var CMP = [["① 온라인 예약", "① 온라인 예약"], ["② 검토 · 승인", "② 결제 링크 (48시간)"], ["③ 신청서 전자결재", "③ 카드 결제 = 확정"], ["④ 가상계좌 발급", "결제 뒤에는 자동으로"], ["⑤ 입금 확인", "영수증 · 월간 보고 집계"]];
+var SCENES = [{ label: "예약 신청", at: [3.2, 11] }, { label: "예약 확정", at: [12, 15.2] }, { label: "카드 결제", at: [16.5, 19.9] }, { label: "예약 완료", at: [22.3, 25.6] }];
+PP.rows(PH.$("#cmp"), CMP, { cls: ["pp-c", "pp-c"] });
+var video = PH.$(".vwrap video");
+if (video) { PP.demo(video, PH.$("#scenes"), SCENES); }
+PH.deck({ progress: false });
+</script>
+</body>
+</html>

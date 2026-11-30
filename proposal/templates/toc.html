@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>목차</title>
+<link rel="stylesheet" href="../kit/theme-mysc-navy.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../kit/proposal.css">
+<style>
+  .tocwrap { position: absolute; left: 300px; right: 70px; top: 70px; }
+  .toct { position: absolute; left: 78px; top: 78px; font-family: var(--ph-display); font-size: 40px; font-weight: 800; }
+  .topband { position: absolute; left: 0; right: 0; top: 0; height: 30px; background: var(--pp-band); }
+</style>
+</head>
+<body>
+<div class="topband"></div>
+<div class="toct">목차</div>
+<div class="tocwrap">
+  <div class="pp-toc"><div class="pp-toc-n">1</div><div class="pp-toc-c" data-toc>I. 일반현황</div><div class="pp-toc-s">1. 제안사 일반현황<br>2. 목표 및 전략</div></div>
+  <div class="pp-toc"><div class="pp-toc-n">2</div><div class="pp-toc-c" data-toc>II. 사업수행계획</div><div class="pp-toc-s">1. 사업 이해도<br>2. 추진전략<br>3. 추진일정</div></div>
+  <div class="pp-toc"><div class="pp-toc-n">3</div><div class="pp-toc-c" data-toc>III. 사업운영능력</div><div class="pp-toc-s">1. 투입인력<br>2. 수행 실적<br>3. 리스크관리</div></div>
+  <div class="pp-toc"><div class="pp-toc-n">4</div><div class="pp-toc-c" data-toc>IV. 상호협력 및 사후관리</div><div class="pp-toc-s">1. 소통<br>2. 사후관리</div></div>
+</div>
+
+<script src="../kit/kit.js"></script>
+<script src="../kit/kit-deck.js"></script>
+<script src="../kit/proposal.js"></script>
+<script>
+/* 바꿀 곳: 위 HTML 의 장·절 이름. 장 이름은 본문 각 장의 머리띠(pp-chapter)와 글자가 같아야 합니다(빌드가 다르면 알려 줍니다). */
+PH.deck({ progress: false });
+</script>
+</body>
+</html>

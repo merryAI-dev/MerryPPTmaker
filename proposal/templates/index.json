@@ -1,0 +1,24 @@
+{
+  "note": "MYSC 제안서 키트의 예시 장. A4 가로(1123 x 794) 한 장을 채우는 온전한 페이지다. scripts 는 proposal/new-deck.mjs 로 복사한 뒤 글과 아래쪽 자료 블록(바꿀 곳)만 고친다. 예시 내용은 모두 지어낸 것이다(한빛임팩트랩, 가람시).",
+  "canvas": "A4",
+  "recipes": [
+    { "id": "proposal", "title": "용역 제안서", "theme": "mysc-navy", "pages": "cover,toc,divider,overview,kpi,strategy,divider,process,cases,demo,gantt,divider,team,records,risk,end", "what": "평가항목 순서를 따르는 제안서: 일반현황, 수행계획, 운영능력, 사후관리" },
+    { "id": "proposal-short", "title": "발표평가용 요약", "theme": "mysc-navy", "pages": "cover,kpi,strategy,process,gantt,team,end", "what": "발표 시간이 짧을 때: 성과, 전략, 절차, 일정, 인력, 다음 행동" }
+  ],
+  "templates": [
+    { "id": "cover", "title": "표지", "what": "사업 이름, 한 줄 소개, 움직이는 층(곡선·궤도·별). 표지 그림과 로고는 사진 자리" },
+    { "id": "toc", "title": "목차", "what": "장 넷과 절 목록. 장 이름은 본문 머리띠와 같아야 한다" },
+    { "id": "divider", "title": "간지", "what": "큰 장 번호와 장 이름, 절 목록" },
+    { "id": "overview", "title": "제안사 소개", "what": "기관 개요 표, 재무 3개년, 연혁" },
+    { "id": "kpi", "title": "핵심 성과", "what": "큰 숫자 타일 3줄(세어 올라간다)과 결론 띠" },
+    { "id": "strategy", "title": "목표 및 전략", "what": "목표 띠와 네 축(글자 하나 + 항목), 결론 띠" },
+    { "id": "process", "title": "추진 절차", "what": "단계 화살표, 세 단계 상자, 평가 기준, 목표 상자" },
+    { "id": "cases", "title": "육성 사례", "what": "사진 카드 여섯. 다음을 누를 때마다 한 칸씩 켜지고 영상은 켜질 때 재생" },
+    { "id": "demo", "title": "화면 시연", "what": "장면 단추가 달린 시연 영상, 지금·제안 비교 표, 일정 띠" },
+    { "id": "gantt", "title": "추진일정", "what": "12개월 일정 막대와 과업별 KPI" },
+    { "id": "team", "title": "투입인력", "what": "수행 조직도와 투입 인력 표(참여율)" },
+    { "id": "records", "title": "수행 실적", "what": "사실 값 창고의 실적으로 채우는 표(MYSCube 에서 가져온 값)" },
+    { "id": "risk", "title": "리스크관리", "what": "네 가지 리스크: 사전 관리, 신호 예시, 발생 대응" },
+    { "id": "end", "title": "마무리", "what": "다음 행동 한 문장과 세 단계(하나씩 켜진다)" }
+  ]
+}

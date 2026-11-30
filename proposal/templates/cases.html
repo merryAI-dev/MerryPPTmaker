@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>육성 사례</title>
+<link rel="stylesheet" href="../kit/theme-mysc-navy.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../kit/proposal.css">
+<style>
+  .pp-card .pp-photo { height: 156px; border-radius: 0; }
+  .meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 3px; }
+  .meta .pp-pill { padding: 1px 9px; font-size: 12px; }
+  .meta i { font-style: normal; font-size: 12px; font-weight: 700; color: var(--ph-accent-deep); }
+  .facts { display: flex; }
+  .facts div { flex: 1 1 0%; margin-left: 8px; padding: 7px 10px; border-top: 3px solid var(--pp-signal); background: var(--pp-tint); font-size: 12.5px; }
+  .facts div:first-child { margin-left: 0; } .facts b { margin-right: 6px; }
+</style>
+</head>
+<body>
+<div class="pp-page">
+  <div class="pp-hdr"><div class="pp-chapter">II. 사업수행계획</div><div class="pp-section">2. 추진전략</div><div class="pp-hdr-r"><span class="pp-no">10</span></div></div>
+  <div class="pp-main">
+    <div class="pp-claim"><span class="pp-tag">선배 창업가 토크</span><h1>답은 검색으로 얻어도, <em>시행착오는 선배 창업가에게</em> 배웁니다</h1></div>
+    <p class="pp-lead">책이나 검색이 알려 주지 않는 시행착오를 선배 창업가에게 직접 듣습니다. <mark>먼저 겪은 여섯 팀</mark>이 격월로 참여 기업을 만납니다.</p>
+    <div class="pp-body">
+      <div class="pp-grid3 pp-steps" id="cards"></div>
+      <div class="facts"><div><b>대상</b>참여 기업과 예비 창업가</div><div><b>운영</b>강연 1시간 + 질의응답 30분</div><div><b>일정</b>격월 6회, 저녁</div><div><b>기대효과</b>실전 감각, 기수 간 교류</div></div>
+    </div>
+  </div>
+  <div class="pp-foot"><span>※ 연사와 일정은 섭외 후 확정합니다.</span><span>가상의 예시입니다 · 한빛임팩트랩</span></div>
+</div>
+
+<script src="../kit/kit.js"></script>
+<script src="../kit/kit-deck.js"></script>
+<script src="../kit/proposal.js"></script>
+<script>
+/* 바꿀 곳: CASES (사진 자리 이름, 분야, 꼬리표, 이름, 설명 두 줄). 사진은 사진 자리(case-1 …)에서 고릅니다.
+   "다음"을 누를 때마다 한 칸씩 켜지고, 칸에 영상을 넣었다면 켜질 때 재생됩니다. 정지 그림과 PDF 에는 여섯 칸이 모두 보입니다. */
+var CASES = [["case-1", "로컬 · 식품", "투자 2024", "가람과일 · 대표", "지역 농산물을 브랜드로 만든 과정"], ["case-2", "우주 · 과학", "투자 2026", "별빛궤도 · 대표", "동창 일곱 명이 만든 초소형 위성"], ["case-3", "환경", "투자 2025", "다시담다 · 대표", "회수 로봇으로 자원 순환을 사업으로"],
+             ["case-4", "로컬 · 식품", "투자 2022", "골목찬 · 대표", "반찬 가게를 구독 서비스로 키운 경험"], ["case-5", "안전", "투자 2024", "길잡이모빌리티 · 대표", "농촌 이동 사고를 줄이는 기술"], ["case-6", "로컬 · 관광", "투자 2020", "섬마을카카오 · 대표", "섬의 특산물로 만든 사회적기업"]];
+CASES.forEach(function (c) {
+  var card = PH.make("div", "pp-card", null, PH.$("#cards")), ph, t, m;
+  card.setAttribute("data-step", "");
+  ph = PH.make("div", "pp-photo", null, card); ph.setAttribute("data-slot", c[0]);
+  t = PH.make("div", "pp-card-t", null, card); m = PH.make("div", "meta", null, t);
+  PH.make("span", "pp-pill pp-soft", c[1], m); PH.make("i", "", c[2], m);
+  PH.make("b", "", c[3], t); PH.make("span", "", c[4], t);
+});
+PH.deck({ progress: false });
+</script>
+</body>
+</html>

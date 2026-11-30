@@ -1,0 +1,184 @@
+/* 제안서 키트 - 모양. ppt-html 키트(kit.css) 위에 얹는다: 테마 → kit.css → 이 파일 순서로 건다.
+   색·모서리는 테마 변수만 쓴다(--ph-*, 제안서 머리띠용 --pp-*). 톤을 바꾸면 뼈대는 그대로 색만 바뀐다.
+   크기는 A4 가로 캔버스 1123 x 794 px 기준이다.
+
+   세로 예산(고정 캔버스라 넘치면 빌드가 막는다):
+     머리띠 54 + 위 여백 14 + 주장 줄 40 + 리드 문단 60(두 줄 반) + 본문 562 + 아래 여백과 꼬리말 64 = 794 */
+
+html:not(.ph-free), html:not(.ph-free) body { background: var(--ph-surface); }
+body { font-size: 13.5px; line-height: 1.55; }
+
+/* ---------- 틀 ---------- */
+.pp-page { position: absolute; left: 0; top: 0; right: 0; bottom: 0; display: flex; flex-direction: column; }
+.pp-hdr { flex: 0 0 54px; display: flex; align-items: stretch; background: var(--ph-surface); border-bottom: 2px solid var(--pp-band); }
+.pp-chapter { flex: 0 0 auto; min-width: 190px; padding: 0 26px 0 50px; display: flex; align-items: center; background: var(--pp-band); color: var(--pp-band-ink); font-size: 16px; font-weight: 800; letter-spacing: -0.01em; white-space: nowrap; }
+.pp-section { flex: 1 1 auto; min-width: 0; padding: 0 22px; display: flex; align-items: center; font-size: 15.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pp-hdr-r { flex: 0 0 auto; display: flex; align-items: center; padding-right: 50px; }
+.pp-hdr-r > * { margin-left: 10px; }
+.pp-no { font-size: 15px; font-weight: 700; color: var(--ph-ink3); font-variant-numeric: tabular-nums; }
+.pp-main { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; padding: 14px 50px 0; }
+.pp-claim { flex: 0 0 auto; min-height: 40px; display: flex; align-items: center; padding-bottom: 8px; border-bottom: 1px solid var(--ph-ink); }
+.pp-claim h1 { font-family: var(--ph-display); font-size: 20px; line-height: 1.3; font-weight: var(--ph-display-weight); letter-spacing: var(--ph-display-tracking); }
+.pp-claim h1 em { font-style: normal; color: var(--ph-accent-deep); }
+.pp-tag { flex: 0 0 auto; margin-right: 12px; padding-right: 12px; border-right: 2px solid var(--ph-accent); color: var(--ph-accent-deep); font-size: 17px; font-weight: 800; white-space: nowrap; }
+.pp-tag.pp-solid { padding: 3px 14px; border: 0; border-radius: 999px; background: var(--pp-band); color: var(--pp-band-ink); font-size: 15px; }
+.pp-lead { flex: 0 0 auto; margin-top: 10px; font-size: 14.5px; line-height: 1.6; color: var(--ph-ink); }
+.pp-lead mark, .pp-mark { background: linear-gradient(transparent 46%, var(--pp-mark) 46%); color: inherit; font-weight: 700; padding: 0 1px; }
+.pp-body { flex: 1 1 auto; min-height: 0; margin-top: 14px; display: flex; flex-direction: column; }
+.pp-body > * + * { margin-top: 12px; }
+.pp-foot { flex: 0 0 auto; height: 34px; padding: 0 50px; display: flex; align-items: center; justify-content: space-between; font-size: 12px; color: var(--ph-ink3); }
+.pp-note { font-size: 12px; color: var(--ph-ink2); }
+
+/* ---------- 배치 ---------- */
+.pp-cols { display: flex; min-height: 0; }
+.pp-cols > * { flex: 1 1 0%; min-width: 0; margin-left: 14px; }
+.pp-cols > *:first-child { margin-left: 0; }
+.pp-cols > .pp-w30 { flex: 0 0 30%; } .pp-cols > .pp-w40 { flex: 0 0 40%; } .pp-cols > .pp-w60 { flex: 0 0 60%; } .pp-cols > .pp-auto { flex: 0 0 auto; }
+.pp-grow { flex: 1 1 auto; min-height: 0; }
+.pp-col { display: flex; flex-direction: column; min-height: 0; }
+.pp-col > * + * { margin-top: 12px; }
+
+/* ---------- 패널: 머리띠가 있는 상자 ---------- */
+.pp-panel { display: flex; flex-direction: column; min-height: 0; }
+.pp-panel-h { flex: 0 0 auto; padding: 6px 14px; border-radius: var(--ph-radius) var(--ph-radius) 0 0; background: var(--pp-head); color: var(--pp-band-ink); font-size: 15px; font-weight: 800; text-align: center; }
+.pp-panel-h small { display: block; font-size: 12px; font-weight: 500; opacity: .9; }
+.pp-panel-h.pp-signal { background: var(--pp-signal); color: var(--pp-signal-ink); }
+.pp-panel-h.pp-soft { background: var(--ph-accent-soft); color: var(--ph-ink); }
+.pp-panel-b { flex: 1 1 auto; min-height: 0; padding: 12px 14px; border: 1px solid var(--ph-line); border-top: 0; background: var(--ph-surface); }
+.pp-panel.pp-tinted .pp-panel-b { background: var(--pp-tint); border-color: transparent; }
+.pp-sub { margin: 0 0 6px; font-size: 14px; font-weight: 800; color: var(--ph-accent-deep); }
+.pp-ul { margin: 0; padding: 0; list-style: none; }
+.pp-ul li { position: relative; padding-left: 13px; margin-top: 4px; line-height: 1.5; }
+.pp-ul li:first-child { margin-top: 0; }
+.pp-ul li:before { content: ""; position: absolute; left: 2px; top: .62em; width: 4px; height: 4px; border-radius: 50%; background: var(--ph-accent); }
+.pp-ul li b { font-weight: var(--ph-strong-weight); }
+
+/* ---------- 표 ---------- */
+.pp-table { width: 100%; border-collapse: collapse; font-size: 13px; line-height: 1.45; }
+.pp-table th, .pp-table td { border: 1px solid var(--ph-line); padding: 6px 9px; vertical-align: middle; text-align: left; }
+.pp-table thead th { background: var(--pp-head); color: var(--pp-band-ink); font-weight: 700; text-align: center; border-color: var(--pp-head); }
+.pp-table.pp-light thead th { background: var(--ph-accent-soft); color: var(--ph-ink); border-color: var(--ph-line); }
+.pp-table tbody th { background: var(--pp-tint); font-weight: 700; text-align: center; white-space: nowrap; }
+.pp-table td.pp-r, .pp-table th.pp-r { text-align: right; font-variant-numeric: tabular-nums; }
+.pp-table td.pp-c { text-align: center; }
+.pp-table tr.pp-sum td, .pp-table tr.pp-sum th { font-weight: 800; background: var(--ph-bg2); }
+
+/* ---------- 단계 화살표 ---------- */
+.pp-flow { display: flex; }
+.pp-chev { flex: 1 1 0%; min-width: 0; position: relative; margin-left: -6px; padding: 8px 22px 8px 28px; background: var(--ph-accent-soft); color: var(--ph-ink); text-align: center;
+  clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 50%, calc(100% - 16px) 100%, 0 100%, 16px 50%); }
+.pp-chev:first-child { margin-left: 0; padding-left: 16px; clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 50%, calc(100% - 16px) 100%, 0 100%); }
+.pp-chev b { display: block; font-size: 14px; font-weight: 800; }
+.pp-chev span { display: block; font-size: 12px; line-height: 1.4; color: var(--ph-ink2); }
+.pp-chev.is-strong { background: var(--ph-accent); color: var(--ph-accent-ink); } .pp-chev.is-strong span { color: inherit; opacity: .92; }
+.pp-chev.is-deep { background: var(--pp-band); color: var(--pp-band-ink); } .pp-chev.is-deep span { color: inherit; opacity: .9; }
+.pp-chev.is-mute { background: var(--ph-bg2); }
+
+/* ---------- 큰 숫자 타일 ---------- */
+.pp-kpis { display: flex; }
+.pp-kpi { flex: 1 1 0%; min-width: 0; margin-left: 10px; padding: 12px 12px 10px; background: var(--ph-bg2); text-align: center; border-radius: var(--ph-radius-s); }
+.pp-kpi:first-child { margin-left: 0; }
+.pp-kpi.pp-hot { background: var(--ph-accent-soft); }
+.pp-kpi-l { font-size: 13px; font-weight: 700; }
+.pp-kpi-v { margin-top: 2px; font-family: var(--ph-display); font-size: 38px; line-height: 1.15; font-weight: 800; letter-spacing: -0.03em; white-space: nowrap; }
+.pp-kpi-v small { margin-left: 3px; font-family: var(--ph-body); font-size: 14px; font-weight: 700; letter-spacing: 0; }
+.pp-kpi-s { font-size: 12px; color: var(--ph-ink2); }
+
+/* ---------- 알약, 번호, 결론 띠 ---------- */
+.pp-pill { display: inline-block; padding: 3px 13px; border-radius: 999px; background: var(--pp-band); color: var(--pp-band-ink); font-size: 13px; font-weight: 700; white-space: nowrap; }
+.pp-pill.pp-line { background: var(--ph-surface); color: var(--ph-accent-deep); box-shadow: inset 0 0 0 1px var(--ph-accent); }
+.pp-pill.pp-signal { background: var(--pp-signal); color: var(--pp-signal-ink); }
+.pp-pill.pp-soft { background: var(--ph-accent-soft); color: var(--ph-ink); }
+.pp-num { display: inline-block; width: 22px; height: 22px; line-height: 22px; border-radius: 50%; background: var(--ph-accent); color: var(--ph-accent-ink); font-size: 12.5px; font-weight: 800; text-align: center; }
+.pp-band { flex: 0 0 auto; display: flex; align-items: center; padding: 10px 18px; border-radius: var(--ph-radius); background: var(--ph-accent-soft); }
+.pp-band b { flex: 1 1 auto; font-size: 16px; font-weight: 800; }
+.pp-band .pp-pill { margin-left: 8px; }
+.pp-band.pp-line { background: var(--ph-surface); box-shadow: inset 0 0 0 1.5px var(--ph-accent); }
+.pp-letter { flex: 0 0 auto; width: 64px; display: flex; align-items: center; justify-content: center; background: var(--ph-accent); color: var(--ph-accent-ink); font-family: var(--ph-display); font-size: 38px; font-weight: 800; }
+
+/* ---------- 일정표 ---------- */
+.pp-gantt { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+.pp-gantt th { padding: 5px 0; background: var(--pp-head); color: var(--pp-band-ink); font-weight: 700; text-align: center; border-left: 1px solid rgba(255,255,255,.35); }
+.pp-gantt th:first-child { width: 150px; border-left: 0; border-radius: var(--ph-radius-s) 0 0 0; }
+.pp-gantt td { height: 26px; padding: 0; border-bottom: 1px solid var(--ph-line); position: relative; }
+.pp-gantt td:first-child { padding: 0 8px; font-weight: 600; white-space: nowrap; }
+.pp-gantt td.pp-kpi-cell { width: 220px; padding: 0 8px; text-align: center; color: var(--ph-ink2); border-left: 1px solid var(--ph-line); }
+.pp-gantt tr:nth-child(even) td { background: var(--pp-tint); }
+.pp-bar { position: absolute; top: 6px; height: 14px; border-radius: 3px; background: var(--ph-ink2); transform-origin: 0 50%; }
+.pp-bar.c-accent { background: var(--ph-accent); } .pp-bar.c-signal { background: var(--pp-signal); } .pp-bar.c-soft { background: var(--ph-accent-soft); }
+body:not(.ph-in) .pp-bar { transform: scaleX(0); }
+body.ph-in .pp-bar { transform: none; transition: transform .5s cubic-bezier(.2,.7,.2,1); }
+html.ph-lite .pp-bar { transform: none !important; }
+
+/* ---------- 사진 자리 ---------- */
+.pp-photo { position: relative; overflow: hidden; border-radius: var(--ph-radius-s); background: var(--ph-bg2); }
+.pp-photo img, .pp-photo video { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.pp-photo:not(.is-filled):after { content: "사진 자리 · " attr(data-slot); position: absolute; left: 0; right: 0; top: 50%; margin-top: -9px; text-align: center; font-size: 12px; color: var(--ph-ink3); }
+.pp-photo:not(.is-filled) { box-shadow: inset 0 0 0 1px var(--ph-line); }
+.pp-cap { margin-top: 3px; font-size: 12px; color: var(--ph-ink2); }
+.pp-play { position: absolute; right: 8px; bottom: 8px; padding: 1px 9px; border-radius: 999px; background: rgba(17,17,17,.78); color: #FFFFFF; font-size: 12px; font-weight: 700; }
+html.ph-lite .pp-play.pp-live-only { display: none; }
+
+/* ---------- 하나씩 켜기: 다음을 누를 때마다 한 칸씩, 다 본 뒤에는 전체 ---------- */
+.pp-steps.is-stepping > [data-step] { opacity: .32; transition: opacity .3s ease, transform .3s ease, box-shadow .3s ease; }
+.pp-steps.is-stepping > [data-step].is-on { opacity: 1; transform: scale(1.03); box-shadow: var(--ph-shadow-pop); position: relative; z-index: 2; }
+.pp-card { display: flex; flex-direction: column; min-width: 0; border: 1px solid var(--ph-line); border-radius: var(--ph-radius); overflow: hidden; background: var(--ph-surface); }
+.pp-card-t { padding: 7px 10px 8px; }
+.pp-card-t b { display: block; font-size: 14.5px; }
+.pp-card-t span { display: block; font-size: 12.5px; line-height: 1.45; color: var(--ph-ink2); }
+.pp-grid3 { display: flex; flex-wrap: wrap; margin: -5px; }
+.pp-grid3 > * { flex: 0 0 calc(33.333% - 10px); margin: 5px; }
+
+/* ---------- 시연 영상의 장면 단추 ---------- */
+.pp-scenes { display: flex; align-items: center; margin-top: 6px; }
+.pp-scenes button { height: 24px; margin-right: 6px; padding: 0 12px; border: 1px solid var(--ph-line); border-radius: 999px; background: var(--ph-surface); color: var(--ph-ink); font: 700 12.5px/22px var(--ph-body); cursor: pointer; }
+.pp-scenes button.is-on { background: var(--ph-accent); border-color: var(--ph-accent); color: var(--ph-accent-ink); }
+
+/* ---------- 표지 · 간지 ---------- */
+.pp-cover { position: absolute; left: 0; top: 0; right: 0; bottom: 0; overflow: hidden; background: var(--pp-cover-bg); color: #FFFFFF; }
+.pp-cover.pp-dark { background: var(--pp-cover-bg2); }
+.pp-cover-art { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+.pp-cover-art.pp-photo { border-radius: 0; background: none; }
+.pp-cover-art.pp-photo:not(.is-filled):after { content: ""; } .pp-cover-art.pp-photo:not(.is-filled) { box-shadow: none; }
+.pp-cover-shade { position: absolute; left: 0; top: 0; right: 0; bottom: 0; background: linear-gradient(90deg, rgba(6,10,24,.62) 0%, rgba(6,10,24,.18) 55%, rgba(6,10,24,0) 100%); }
+.pp-cover-t { position: absolute; left: 78px; top: 70px; width: 640px; }
+.pp-cover-k { font-size: 16px; font-weight: 700; color: var(--pp-signal); }
+.pp-cover-t h1 { margin-top: 12px; font-family: var(--ph-display); font-size: 50px; line-height: 1.2; font-weight: 800; letter-spacing: -0.02em; }
+.pp-cover-t h1 span { font-weight: 300; }
+.pp-cover-s { position: absolute; right: 78px; top: 78px; width: 280px; font-size: 15px; line-height: 1.6; }
+.pp-cover-org { position: absolute; left: 78px; bottom: 44px; font-size: 15px; font-weight: 700; }
+.pp-logo { position: absolute; right: 78px; bottom: 34px; width: 150px; height: 44px; background: none; }
+.pp-logo img { object-fit: contain; }
+.pp-logo:not(.is-filled):after { color: rgba(255,255,255,.7); } .pp-logo:not(.is-filled) { box-shadow: inset 0 0 0 1px rgba(255,255,255,.35); }
+
+/* 움직이는 층: 표지의 그림은 그대로 두고 그 위에 작은 것만 움직인다. 정지본·인쇄에는 멈춘 모습이 찍힌다.
+   몇 초 뒤에는 잦아든다(is-calm): 표지를 띄워 놓고 말하는 동안 시선을 빼앗지 않게 별 반짝임만 남긴다. */
+.pp-ambient { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; }
+.pp-ambient .tw { animation: ppTw 3s ease-in-out infinite; }
+.pp-ambient .tw.d2 { animation-delay: -1s; } .pp-ambient .tw.d3 { animation-delay: -2s; }
+.pp-ambient .orbit { stroke-dasharray: 2 7; animation: ppFlow 1.2s linear infinite; }
+.pp-ambient .dot { animation: ppDrift 7s ease-in-out infinite; transform-box: fill-box; }
+.pp-ambient .dot.d2 { animation-delay: -2.3s; } .pp-ambient .dot.d3 { animation-delay: -4.6s; }
+.pp-ambient .arc { stroke-dasharray: 2200; stroke-dashoffset: 2200; animation: ppDraw 2.4s cubic-bezier(.2,.7,.2,1) .2s forwards; }
+.pp-ambient.is-calm .orbit, .pp-ambient.is-calm .dot { animation-play-state: paused; }
+html.ph-lite .pp-ambient .arc { stroke-dashoffset: 0; }
+@keyframes ppTw { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+@keyframes ppFlow { to { stroke-dashoffset: -9; } }
+@keyframes ppDrift { 50% { transform: translate(12px, -9px); } }
+@keyframes ppDraw { to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { .pp-ambient * { animation: none !important; } .pp-ambient .arc { stroke-dashoffset: 0; } }
+
+.pp-div { position: absolute; left: 0; top: 0; right: 0; bottom: 0; background: var(--ph-surface); }
+.pp-div-n { position: absolute; left: 70px; top: 30px; font-family: var(--ph-display); font-size: 190px; line-height: 1; font-weight: 200; color: var(--pp-signal); }
+.pp-div-b { position: absolute; left: 0; right: 0; bottom: 0; height: 280px; background: linear-gradient(180deg, var(--pp-band) 0%, var(--pp-cover1) 100%); }
+.pp-div-c { position: absolute; left: 478px; right: 0; top: 196px; bottom: 0; padding: 78px 0 0 92px; border-radius: 96px 0 0 0; background: linear-gradient(180deg, var(--pp-band) 0%, var(--pp-cover1) 100%); color: var(--pp-band-ink); }
+.pp-div-c h1 { font-family: var(--ph-display); font-size: 52px; line-height: 1.2; font-weight: 800; }
+.pp-div-c ol { margin: 26px 0 0; padding: 0; list-style: none; font-size: 22px; line-height: 1.75; font-weight: 300; }
+
+.pp-toc { display: flex; align-items: flex-start; padding: 12px 0; border-bottom: 1px solid var(--ph-line); }
+.pp-toc-n { flex: 0 0 56px; font-family: var(--ph-display); font-size: 40px; line-height: 1; font-weight: 800; color: var(--pp-signal); }
+.pp-toc-c { flex: 0 0 300px; padding-top: 6px; font-size: 20px; font-weight: 800; color: var(--ph-accent-deep); }
+.pp-toc-s { flex: 1 1 auto; padding-top: 4px; font-size: 14.5px; font-weight: 700; line-height: 1.7; }
+
+/* 인쇄·PDF: 움직이는 것은 마지막 모습으로, 발표 도구는 빼고 */
+@media print { .ph-dock, .ph-progress, .ph-ring, .pp-play, .pp-scenes { display: none !important; } * { animation: none !important; transition: none !important; } .pp-ambient .arc { stroke-dashoffset: 0; } .pp-bar { transform: none !important; } }

@@ -1,6 +1,6 @@
 ---
 name: merry-slide
-description: Use when building a presentation deck in stages from reference links, reference images, PDFs, notes, or source files into DESIGN.md, slide_plan.json, slide_prompts.json, slide images, or a PPTX package. Extracts a design system from reference decks and builds native or raster PowerPoint output. Korean deck workflows and stage-based slide production are supported.
+description: Use when building a presentation deck in stages from reference links, reference images, PDFs, notes, or source files into DESIGN.md, slide_plan.json, slide_prompts.json, slide images, or a PPTX package. Extracts a design system from reference decks and builds native or raster PowerPoint output. Also builds Korean proposal decks as HTML pages ("제안서 만들어줘", "용역 제안서", "발표평가 자료", "톤 컬러만 바꿔서", "클릭하면 넘어가는 발표", "표지에 움직임", "블라인드판") into a single-file web presentation and PDF, filling track-record tables from MYSCube. Korean deck workflows and stage-based slide production are supported.
 ---
 
 # Merry-slide
@@ -18,9 +18,21 @@ Claude와 Codex 양쪽에서 동작한다. 다만 **Stage 4 build에서 두 트�
 
 Stage 0~3과 Stage 5는 두 트랙이 공통이며 실행 환경을 가리지 않는다.
 
+**세 번째 길: 제안서 키트(HTML 트랙).** 용역 제안서·발표평가 자료처럼 빽빽한 장을 톤 컬러만 정해 빠르게 만들고, 클릭으로 넘기는 웹 발표와 제출용 PDF를 함께 낼 때 쓴다.
+장마다 웹 페이지 한 장을 쓰고 `proposal/build.mjs`가 실제로 그려서 확인한 뒤 한 파일로 묶는다. **`references/proposal-kit.md`를 먼저 읽고 그 순서를 따른다.**
+
+| 사용자가 원하는 것 | 길 |
+| --- | --- |
+| PowerPoint에서 글자·표를 직접 고칠 파일 | Native 트랙 (아래 Stage 4A) |
+| 톤만 정해 제안서를 빨리, 발표는 웹으로, 제출은 PDF로 | 제안서 키트 (`references/proposal-kit.md`) |
+| 표지의 움직임, 하나씩 켜지는 사례, 시연 영상 | 제안서 키트 |
+| 실적 표를 MYSCube 값으로 채우기, 블라인드판 | 제안서 키트 |
+
+제안서 키트의 PPTX는 장마다 그림 한 장이다. 편집본이 필요하다는 말이 나오면 그 사실을 먼저 알리고 Native 트랙을 권한다.
+
 **Claude에서 실행 중이면 Native 트랙만 쓴다.** Claude Code에는 이미지 생성 도구가 없다. 사용자가 raster 이미지 덱을 원하면 그 사실을 먼저 알리고, Native 트랙으로 대신할지 묻는다.
 
-HTML/CSS로 슬라이드를 그려 PNG로 렌더하는 우회로를 시도하지 않는다. 산출물이 결국 이미지라서 PowerPoint에서 텍스트 수정, 크기 조절, 배경 정리가 모두 막힌다. Raster의 약점을 그대로 가지면서 Native의 장점은 못 얻는다.
+Native·Raster 트랙 안에서 HTML/CSS로 슬라이드를 그려 PNG로 렌더하는 우회로를 시도하지 않는다(HTML이 원천인 덱은 위의 제안서 키트로 만들고, 그 결과물은 웹 발표와 PDF다). 산출물이 결국 이미지라서 PowerPoint에서 텍스트 수정, 크기 조절, 배경 정리가 모두 막힌다. Raster의 약점을 그대로 가지면서 Native의 장점은 못 얻는다.
 
 보고서·제안서처럼 표와 수치가 많은 덱은 실행 환경과 무관하게 Native 트랙이 낫다.
 

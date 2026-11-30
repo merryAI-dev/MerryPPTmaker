@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>목표 및 전략</title>
+<link rel="stylesheet" href="../kit/theme-mysc-navy.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../kit/proposal.css">
+<style>
+  .goal { display: flex; }
+  .goal .bar { flex: 0 0 10px; background: var(--pp-signal); }
+  .goal .t { flex: 1 1 auto; padding: 9px 16px; background: var(--pp-band); color: var(--pp-band-ink); text-align: center; }
+  .goal .t b { display: block; font-size: 19px; } .goal .t span { font-size: 13.5px; opacity: .92; }
+  .axis { display: flex; flex-direction: column; min-width: 0; border: 1px solid var(--ph-accent); }
+  .axis .h { display: flex; background: var(--ph-bg2); }
+  .axis .h div { flex: 1 1 auto; padding: 6px 10px; text-align: right; }
+  .axis .h b { display: block; font-size: 15px; color: var(--ph-accent-deep); } .axis .h span { font-size: 14px; font-weight: 800; }
+  .axis .b { flex: 1 1 auto; padding: 10px 12px; }
+  .axis .b h4 { margin: 8px 0 2px; font-size: 13.5px; font-weight: 800; } .axis .b h4:first-child { margin-top: 0; }
+  .axis .b p { font-size: 12.5px; line-height: 1.5; color: var(--ph-ink2); }
+</style>
+</head>
+<body>
+<div class="pp-page">
+  <div class="pp-hdr"><div class="pp-chapter">I. 일반현황</div><div class="pp-section">2. 목표 및 전략</div><div class="pp-hdr-r"><span class="pp-no">6</span></div></div>
+  <div class="pp-main">
+    <div class="pp-claim"><span class="pp-tag">목표와 전략</span><h1>발굴부터 후속 성장까지, <em>청년 창업 성장망 L.I.N.K</em></h1></div>
+    <p class="pp-lead">기업 진단에서 우선 과제를 정하고, 기업별 준비도에 따라 <mark>고객 발굴·투자 검토·후속 연계</mark>를 지원합니다. 네 축은 서로의 결과를 다음 단계의 입력으로 씁니다.</p>
+    <div class="pp-body">
+      <div class="goal"><div class="bar"></div><div class="t"><b>청년 창업가의 사업화 실행과 후속 성장 지원</b><span>기업별 사업화 과제를 구체화하고, 준비도에 따라 고객·투자·후속 기회로 연계</span></div></div>
+      <div class="pp-cols pp-grow" id="axes"></div>
+      <div class="pp-band pp-line"><b>현장 수요에서 과제를 찾고, 1기의 결과로 2기의 기준을 세웁니다</b><span class="pp-pill pp-line">수요 기반</span><span class="pp-pill pp-line">단계별 지원</span><span class="pp-pill pp-line">기수 연계</span></div>
+    </div>
+  </div>
+  <div class="pp-foot"><span></span><span>가상의 예시입니다 · 한빛임팩트랩</span></div>
+</div>
+
+<script src="../kit/kit.js"></script>
+<script src="../kit/kit-deck.js"></script>
+<script src="../kit/proposal.js"></script>
+<script>
+/* 바꿀 곳: AXES (글자, 영문 이름, 우리말 이름, 항목[[제목, 설명]]). 축은 넷까지가 읽기 좋습니다. */
+var AXES = [["L", "Launch", "진단과 출발", [["기업 진단과 우선 과제", "기술·사업모델·조직 역량을 진단해 기업별 과제를 정합니다"], ["맞춤 사업모델 보완", "진단 결과를 반영해 사업모델을 고칩니다"]]],
+            ["I", "Investment", "투자 연계", [["투자심사 교육", "심사 절차와 자료 준비를 익힙니다"], ["투자자 1:1 만남", "분야와 단계에 맞는 투자자를 사전에 연결합니다"], ["직접투자 검토", "육성 과정에서 확인한 기업을 검토합니다"]]],
+            ["N", "Network", "경험 교류", [["정기 라운드테이블", "공통 관심사에 따라 사업화 경험을 나눕니다"], ["선배 기업 연결", "먼저 겪은 기업의 시행착오를 전합니다"]]],
+            ["K", "Key demand", "수요 기반 매칭", [["지역 기업 현안 공모", "지역 중견기업의 현안을 과제로 만들어 공모합니다"], ["실무 협의 연결", "선정 기업과 담당 부서의 후속 협의를 잇습니다"]]]];
+AXES.forEach(function (a) {
+  var x = PH.make("div", "axis", null, PH.$("#axes")), h = PH.make("div", "h", null, x), d, b;
+  PH.make("div", "pp-letter", a[0], h).style.flex = "0 0 60px";
+  d = PH.make("div", "", null, h); PH.make("b", "", a[1], d); PH.make("span", "", a[2], d);
+  b = PH.make("div", "b", null, x);
+  a[3].forEach(function (it, i) { PH.make("h4", "", "① ② ③ ④".split(" ")[i] + " " + it[0], b); PH.make("p", "", it[1], b); });
+});
+PH.deck({ progress: false });
+</script>
+</body>
+</html>

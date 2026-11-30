@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>수행 실적</title>
+<link rel="stylesheet" href="../kit/theme-mysc-navy.css">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../kit/proposal.css">
+<style>
+
+</style>
+</head>
+<body>
+<div class="pp-page">
+  <div class="pp-hdr"><div class="pp-chapter">III. 사업운영능력</div><div class="pp-section">2. 수행 실적</div><div class="pp-hdr-r"><span class="pp-no">16</span></div></div>
+  <div class="pp-main">
+    <div class="pp-claim"><span class="pp-tag">유사 사업 수행 실적</span><h1>최근 3년 동안 <em>유사 사업을 꾸준히</em> 수행했습니다</h1></div>
+    <p class="pp-lead">아래 실적은 사업관리 플랫폼에 등록된 계약 정보에서 가져온 것입니다. <mark>발주기관·계약 기간·계약 금액</mark>은 등록값 그대로이며, 제출 전 계약서와 대조가 필요합니다.</p>
+    <div class="pp-body">
+      <table class="pp-table"><thead><tr><th style="width:42px">번호</th><th>사업명</th><th>발주기관</th><th style="width:170px">계약 기간</th><th style="width:110px">계약 금액</th></tr></thead><tbody id="rows"></tbody></table>
+      <p class="pp-note" id="empty" style="display:none">창고에 실적이 없습니다. MYSCube 의 사업 목록을 가져온 뒤 다시 빌드하세요(가져오는 법은 스킬 문서의 "사실 값 창고").</p>
+    </div>
+  </div>
+  <div class="pp-foot"><span>※ 계약 금액은 등록 당시 값입니다. 부가세 포함 여부는 확인이 필요한 사항입니다.</span><span>가상의 예시입니다 · 한빛임팩트랩</span></div>
+</div>
+
+<script src="../kit/kit.js"></script>
+<script src="../kit/kit-deck.js"></script>
+<script src="../kit/proposal.js"></script>
+<script>
+/* 바꿀 곳: 아래 한 줄의 조건만 바꾸면 됩니다. 빌드할 때 사실 값 창고의 실적으로 채워집니다.
+     {{projects:client=재단|since=2024-01-01|limit=10}}   client: 발주기관에 들어간 글자 · since: 이 날 이후 끝난 사업 · limit: 줄 수
+   창고가 비어 있으면 표가 비고 안내가 보입니다. */
+var ROWS = {{projects:limit=10}};
+if (!ROWS.length) { PH.$("#empty").style.display = "block"; }
+PP.rows(PH.$("#rows"), ROWS.map(function (r, i) { return [i + 1, r.name, r.client, (r.start || "").slice(0, 7).replace("-", ".") + " ~ " + (r.end || "").slice(0, 7).replace("-", "."), PP.won(r.amount)]; }), { cls: ["pp-c", "", "", "pp-c", "pp-r"] });
+PH.deck({ progress: false });
+</script>
+</body>
+</html>
